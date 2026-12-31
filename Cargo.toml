@@ -1,0 +1,65 @@
+[package]
+name = "slime_mold_screensaver"
+version = "0.1.0"
+edition = "2021"
+description = "GPU-accelerated Physarum slime-mold Windows screen saver"
+license = "MIT OR Apache-2.0"
+default-run = "slime_mold_screensaver"
+
+# The crate exposes both a library (so the headless core can be unit/property
+# tested with no GPU or display) and a binary (the `.scr` entry point).
+[lib]
+name = "slime_mold_screensaver"
+path = "src/lib.rs"
+
+[[bin]]
+name = "slime_mold_screensaver"
+path = "src/main.rs"
+
+# Developer-only windowed viewer for the CPU simulation (not shipped in the
+# `.scr`). Keeps a console for logs; built with `cargo run --bin debug_viewer`.
+[[bin]]
+name = "debug_viewer"
+path = "src/bin/debug_viewer.rs"
+
+[dependencies]
+wgpu = "0.19"
+winit = "0.29"
+rayon = "1.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+raw-window-handle = "0.6"
+directories = "5.0"
+pollster = "0.3"
+
+# Win32 preview-window embedding and the native config dialog are only needed on
+# Windows. Feature-gated so the headless core still builds everywhere.
+[target.'cfg(windows)'.dependencies.windows]
+version = "0.54"
+features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Graphics_Gdi",
+]
+
+# Embeds version/product metadata (and an optional icon) into the release
+# executable so the packaged `.scr` carries proper Windows file properties
+# (R9.1). Build-only and Windows-only: it never becomes a runtime dependency,
+# and `build.rs` is a no-op on other targets. Uses the maintained `winresource`
+# fork (not the unmaintained `winres`).
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+[features]
+default = []
+# Enables the Win32-backed preview/dialog paths. Off by default so `cargo test`
+# can build the pure core without pulling the platform UI in.
+win32-ui = []
+
+[dev-dependencies]
+proptest = "1.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

@@ -1,0 +1,7 @@
+/target
+*.scr
+*.bak
+*.log
+*_output.txt
+test_log.txt
+test_out.txt

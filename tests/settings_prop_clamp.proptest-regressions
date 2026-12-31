@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 58bc7a6ea267c02c31f4362f54be7bb8528768be5cd9058eb8d9540eec3b77f8 # shrinks to settings = Settings { global: GlobalSettings { resolution_scale: 0.1, backend_preference: Gpu, monitor_mode: PerMonitor, cpu_reduced_resolution: [160, 90], cpu_reduced_agent_count: 0 }, species: [Species { move_speed: 60.0, turn_speed: 6.0, sensor_angle: 0.5, sensor_distance: 9.0, sensor_size: 1, trail_deposit_weight: 1.0, trail_decay_rate: 0.2, trail_diffuse_rate: 3.0, color: [1.0, 1.0, 1.0], agent_count: 1018979 }] }, limits = BackendLimits { max_total_agents: 1000000, max_per_species_agents: 1000, max_resolution_scale: 1.0 }
